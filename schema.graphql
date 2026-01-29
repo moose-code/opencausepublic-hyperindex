@@ -1,0 +1,34 @@
+# VaultCreated event entity
+type VaultCreated {
+  id: ID!
+  campaignId: String!
+  assetId: String!
+  vault: String!
+  isNative: Boolean!
+  block_number: BigInt!
+  timestamp: BigInt!
+}
+
+# DonationReceived event entity
+type DonationReceived {
+  id: ID!
+  campaignId: String!
+  intentId: String!
+  donor: String!
+  amount: BigInt!
+  eventTimestamp: BigInt!
+  block_number: BigInt!
+  timestamp: BigInt!
+}
+
+# WithdrawalExecuted event entity
+type WithdrawalExecuted {
+  id: ID!
+  campaignId: String!
+  to: String!
+  amount: BigInt!
+  withdrawalId: String!
+  eventTimestamp: BigInt!
+  block_number: BigInt!
+  timestamp: BigInt!
+}

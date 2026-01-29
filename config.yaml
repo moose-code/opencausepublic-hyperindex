@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: opencausepublic-hyperindex
+description: Envio HyperIndex indexer for OpenCause campaign vault donations and withdrawals
+
+contracts:
+  - name: CampaignVaultFactory
+    handler: src/EventHandlers.ts
+    events:
+      - event: "VaultCreated(bytes32 indexed campaignId, bytes32 indexed assetId, address indexed vault, bool isNative)"
+
+  - name: CampaignNativeVault
+    handler: src/EventHandlers.ts
+    events:
+      - event: "DonationReceived(bytes32 indexed campaignId, bytes32 indexed intentId, address indexed donor, uint256 amount, uint256 timestamp)"
+      - event: "WithdrawalExecuted(bytes32 indexed campaignId, address indexed to, uint256 amount, bytes32 indexed withdrawalId, uint256 timestamp)"
+
+chains:
+  - id: 1
+    start_block: 0
+    contracts:
+      - name: CampaignVaultFactory
+        address: "0x0000000000000000000000000000000000000000"
+      - name: CampaignNativeVault
+
+address_format: lowercase
